@@ -13,3 +13,19 @@ output "bastion_public_ip" {
 output "service_sg_ids" {
   value = module.security_groups.services_ids
 }
+
+output "db_endpoint" {
+  value = module.rds.db_endpoint
+}
+
+output "db_address" {
+  value = module.rds.db_address
+}
+
+output "db_port" {
+  value = module.rds.db_port
+}
+
+output "db_secret_arn" {
+  value = module.rds.master_user_secret_arn
+}

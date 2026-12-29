@@ -54,3 +54,50 @@ variable "public_subnet_3_cidr" {
   description = "Public subnet 3 CIDR (AZ 3)"
   type        = string
 }
+variable "db_name" {
+  description = "Initial PostgreSQL database name"
+  type        = string
+  default     = "appdb"
+}
+
+variable "db_username" {
+  description = "PostgreSQL master username (password lives in Secrets Manager)"
+  type        = string
+  default     = "dbadmin"
+}
+
+variable "db_engine_version" {
+  description = "PostgreSQL major version"
+  type        = string
+  default     = "16"
+}
+
+variable "db_instance_class" {
+  description = "RDS instance class"
+  type        = string
+  default     = "db.t4g.micro"
+}
+
+variable "db_multi_az" {
+  description = "Enable Multi-AZ standby (costs ~2x instance)"
+  type        = bool
+  default     = false
+}
+
+variable "db_deletion_protection" {
+  description = "Block deletion of RDS instance"
+  type        = bool
+  default     = true
+}
+
+variable "db_skip_final_snapshot" {
+  description = "Skip final snapshot on destroy (lab teardown only)"
+  type        = bool
+  default     = false
+}
+
+variable "db_kms_key_arn" {
+  description = "Optional customer-managed KMS key for RDS storage encryption"
+  type        = string
+  default     = null
+}

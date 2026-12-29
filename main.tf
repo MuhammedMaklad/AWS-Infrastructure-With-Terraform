@@ -34,3 +34,21 @@ module "ec2" {
     bastion = module.security_groups.bastion_id
   }
 }
+
+module "rds" {
+  source                 = "./modules/rds"
+  db_engine              = vars.db_engine
+  name_prefix            = var.name_prefix
+  private_subnet_ids     = module.vpc.private_subnet_ids
+  vpc_security_group_ids = [module.security_groups.db_id]
+
+  db_name        = var.db_name
+  db_username    = var.db_username
+  engine_version = var.db_engine_version
+  instance_class = var.db_instance_class
+
+  multi_az            = var.db_multi_az
+  deletion_protection = var.db_deletion_protection
+  skip_final_snapshot = var.db_skip_final_snapshot
+  kms_key_arn         = var.db_kms_key_arn
+}

@@ -1,7 +1,8 @@
 locals {
-  ssh_port   = 22
-  https_port = 443
-  dns_port   = 53
+  ssh_port        = 22
+  https_port      = 443
+  dns_port        = 53
+  postgresql_port = 5432
 
   # Single source of truth for service ports
   services = {
@@ -15,6 +16,9 @@ locals {
     "ui-to-auth"    = { from = "ui", to = "auth", port = 8080 }
     "ui-to-weather" = { from = "ui", to = "weather", port = 5000 }
   }
+
+  # Service allowed to reach RDS on 5432
+  db_clients = ["auth", "weather"]
 }
 
 # ---------------------------------------------------------------- Security groups
@@ -169,4 +173,24 @@ resource "aws_vpc_security_group_egress_rule" "services_dns_tcp" {
   from_port         = local.dns_port
   to_port           = local.dns_port
   cidr_ipv4         = var.vpc_cidr
+}
+
+
+#### DB Security Group
+resource "aws_security_group" "db" {
+  vpc_id      = var.vpc_id
+  name_prefix = "${var.name_prefix}-db-"
+  description = "RDS Postgresql - application access only"
+  tags = {
+    Name = "${var.name_prefix}-db-sg"
+  }
+}
+resource "aws_vpc_security_group_ingress_rule" "db_from_services" {
+  for_each                     = toset(local.db_clients)
+  description                  = "${each.key} -> PostgreSQL :${local.postgresql_port}"
+  security_group_id            = aws_security_group.db.id
+  ip_protocol                  = "tcp"
+  to_port                      = local.postgresql_port
+  from_port                    = local.postgresql_port
+  referenced_security_group_id = aws_security_group.service[each.key].id
 }

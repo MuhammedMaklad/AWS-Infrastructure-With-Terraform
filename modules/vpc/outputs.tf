@@ -3,7 +3,7 @@ output "vpc_id" {
 }
 output "vpc_cidr" {
   description = "VPC CIDR block"
-  value = aws_vpc.main.cidr_block
+  value       = aws_vpc.main.cidr_block
 }
 
 output "private_subnet_ids" {

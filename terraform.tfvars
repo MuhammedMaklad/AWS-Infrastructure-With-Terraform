@@ -12,3 +12,16 @@ admin_cidr = "156.201.11.237/32"
 
 # Optional: only if you want SSH lab access (SSM works without it)
 # key_name = "devops-key"
+
+# RDS (PostgreSQL)
+db_name                = "appdb"
+db_username            = "dbadmin"
+db_engine_version      = "16"
+db_instance_class      = "db.t4g.micro"
+db_multi_az            = false
+db_deletion_protection = true
+db_skip_final_snapshot = false
+
+# For lab teardown, temporarily set:
+# db_deletion_protection = false
+# db_skip_final_snapshot = true

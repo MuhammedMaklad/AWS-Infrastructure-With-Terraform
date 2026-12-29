@@ -9,3 +9,8 @@ output "services_ids" {
     for k, sg in aws_security_group.service : k => sg.id
   }
 }
+
+output "db_id" {
+  description = "Security Group ID for RDS"
+  value       = aws_security_group.db.id
+}
