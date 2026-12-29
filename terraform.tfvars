@@ -14,6 +14,7 @@ admin_cidr = "156.201.11.237/32"
 # key_name = "devops-key"
 
 # RDS (PostgreSQL)
+db_engine              = "postgres"
 db_name                = "appdb"
 db_username            = "dbadmin"
 db_engine_version      = "16"

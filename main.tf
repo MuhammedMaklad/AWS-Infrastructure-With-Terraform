@@ -37,7 +37,7 @@ module "ec2" {
 
 module "rds" {
   source                 = "./modules/rds"
-  db_engine              = vars.db_engine
+  db_engine              = var.db_engine
   name_prefix            = var.name_prefix
   private_subnet_ids     = module.vpc.private_subnet_ids
   vpc_security_group_ids = [module.security_groups.db_id]

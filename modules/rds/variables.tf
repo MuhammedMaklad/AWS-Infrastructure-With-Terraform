@@ -35,7 +35,7 @@ variable "db_username" {
 variable "engine_version" {
   description = "PostgreSQL major version (AWS picks the latest minor)"
   type        = string
-  default     = 16
+  default     = "16"
 }
 variable "instance_class" {
   description = "RDS instance class"
@@ -63,9 +63,9 @@ variable "multi_az" {
   default     = false
 }
 variable "deletion_protection" {
-  deprecated = "Block deletion of DB instance"
-  type       = bool
-  default    = true
+  description = "Block deletion of the DB instance"
+  type        = bool
+  default     = true
 }
 variable "skip_final_snapshot" {
   description = "Skip the final snapshot on destroy (set true only for throwaway labs)"

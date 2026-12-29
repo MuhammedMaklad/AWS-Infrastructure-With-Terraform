@@ -54,6 +54,12 @@ variable "public_subnet_3_cidr" {
   description = "Public subnet 3 CIDR (AZ 3)"
   type        = string
 }
+variable "db_engine" {
+  description = "RDS engine (module currently targets PostgreSQL)"
+  type        = string
+  default     = "postgres"
+}
+
 variable "db_name" {
   description = "Initial PostgreSQL database name"
   type        = string
