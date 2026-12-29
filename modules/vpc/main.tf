@@ -75,14 +75,14 @@ resource "aws_route_table_association" "rta-private3" {
   route_table_id = aws_route_table.rt-private.id
 }
 resource "aws_route_table_association" "rta-public1" {
-  subnet_id = aws_subnet.public1
+  subnet_id = aws_subnet.public1.id
   route_table_id = aws_route_table.rt-public.id
 }
 resource "aws_route_table_association" "rta-public2" {
-  subnet_id = aws_subnet.public2
+  subnet_id = aws_subnet.public2.id
   route_table_id = aws_route_table.rt-public.id
 }
 resource "aws_route_table_association" "rta-public3" {
-  subnet_id = aws_subnet.public3
+  subnet_id = aws_subnet.public3.id
   route_table_id = aws_route_table.rt-public.id
 }
