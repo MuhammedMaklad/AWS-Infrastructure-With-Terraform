@@ -2,10 +2,18 @@ output "db_identifier" {
   description = "RDS instance identifier"
   value       = aws_db_instance.db.identifier
 }
-
+output "db_name" {
+  description = "Initial database name"
+  value       = aws_db_instance.db.db_name
+}
 output "db_address" {
   description = "DNS hostname of the RDS instance (no port)"
   value       = aws_db_instance.db.address
+}
+
+output "db_username" {
+  description = "Master username"
+  value       = aws_db_instance.db.username
 }
 
 output "db_endpoint" {
